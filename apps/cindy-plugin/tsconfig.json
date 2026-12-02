@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@miragari/async-exec-cindy": ["../../src/index.ts"],
+      "@capabilities/*": ["../../capabilities/*"]
+    }
+  },
+  "include": ["src", "scripts", "test"]
+}

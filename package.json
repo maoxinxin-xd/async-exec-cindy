@@ -1,0 +1,79 @@
+{
+  "name": "@miragari/async-exec-cindy",
+  "version": "0.1.0",
+  "description": "@miragari/async-exec 的 Cindy 插件宿主 driver（x-cindy-media）与经该通道的能力定义。Cindy plugin host driver (x-cindy-media) for @miragari/async-exec, plus capabilities over that channel.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maoxinxin-xd/async-exec-cindy.git"
+  },
+  "homepage": "https://github.com/maoxinxin-xd/async-exec-cindy#readme",
+  "bugs": {
+    "url": "https://github.com/maoxinxin-xd/async-exec-cindy/issues"
+  },
+  "keywords": [
+    "cindy",
+    "plugin",
+    "driver",
+    "async-exec",
+    "media",
+    "seedream"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./capabilities": {
+      "types": "./dist/src/capabilities.d.ts",
+      "default": "./dist/src/capabilities.js"
+    },
+    "./capabilities/*": "./capabilities/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo",
+    "capabilities/*/capability.json",
+    "capabilities/*/CAPABILITY.md",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "cap": "tsx node_modules/@miragari/async-exec/dist/bin.js",
+    "capabilities:build": "npm run -s cap -- build capabilities --driver ./src/index.ts",
+    "capabilities:check": "npm run -s cap -- build capabilities --check --driver ./src/index.ts",
+    "validate": "npm run -s cap -- validate capabilities --driver ./src/index.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "test:apps": "npm run test --workspaces --if-present",
+    "typecheck:apps": "npm run typecheck --workspaces --if-present",
+    "app:build": "npm run build -w @async-exec/cindy-plugin",
+    "prepublishOnly": "npm run typecheck && npm run capabilities:check && npm run validate && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "@miragari/async-exec": "^0.3.0"
+  },
+  "devDependencies": {
+    "@miragari/async-exec": "file:../async-exec",
+    "@types/node": "^22.10.0",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.25.12",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
